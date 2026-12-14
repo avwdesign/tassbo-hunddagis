@@ -252,3 +252,9 @@ html{overflow-x:clip}
 .step-list li::after { position: static; display: block; order: -1; font-size: 34px; margin-bottom: 6px; color: var(--accent); }
 .step-list li { display: flex; flex-direction: column; }
 .step-list svg { display: none; }
+
+/* SIDHUVUD (eget för Tassbo): en rundad, svävande menyrad */
+@media (min-width: 901px) {
+  .top { top: 12px; margin: 12px auto 0; max-width: 1200px; width: calc(100% - 32px); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 30px -12px rgba(60, 40, 20, .25); background: color-mix(in oklab, var(--card, #fff) 92%, transparent); }
+  .top-in { padding: 8px 10px 8px 22px; }
+}
