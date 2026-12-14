@@ -239,3 +239,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
 
 /* Skydd mot 1 px sidoscroll på mycket små telefoner */
 html{overflow-x:clip}
+
+/* MENYN (dator): en rundad, svävande menyrad som följer med */
+@media (min-width:901px){
+  .top{top:12px;margin:12px auto 0;max-width:1200px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px -12px rgba(60,40,20,.25);background:color-mix(in oklab,var(--card) 92%,transparent)}
+  .top{margin-bottom:-78px}
+  .top-in{padding:8px 10px 8px 22px}
+  .hero{padding-top:calc(78px + clamp(40px,6vw,72px))}
+}
