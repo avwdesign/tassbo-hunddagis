@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a trial day, daycare or grooming | Tassbo</title>
+  <meta name="description" content="Book a free trial day, a daycare place or grooming at Tassbo in Norrtälje. No account needed.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://avwdesign.github.io/tassbo-hunddagis/book.html">
+  <link rel="alternate" hreflang="en" href="https://avwdesign.github.io/tassbo-hunddagis/book.html">
+  <link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/tassbo-hunddagis/sv/boka.html">
+  <link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/tassbo-hunddagis/book.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tassbo Hunddagis">
+  <meta property="og:title" content="Book a trial day, daycare or grooming | Tassbo">
+  <meta property="og:description" content="Book a free trial day, a daycare place or grooming at Tassbo in Norrtälje. No account needed.">
+  <meta property="og:url" content="https://avwdesign.github.io/tassbo-hunddagis/book.html">
+  <meta property="og:image" content="https://avwdesign.github.io/tassbo-hunddagis/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#ebe5db" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#26211c" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo-bar">Demo: fictional company with example prices. <a href="https://avwdesign.github.io/">Built by AvW Design</a></p>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="logo" href="index.html" aria-label="Tassbo Dog Daycare, home">
+      <img src="images/favicon.svg" alt="" width="40" height="40">
+      <span>Tassbo<small>Dog daycare · Norrtälje</small></span>
+    </a>
+    <nav id="nav" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Daycare &amp; prices</a></li>
+        <li><a href="grooming.html">Grooming</a></li>
+        <li><a href="safety.html">Safety &amp; FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="lang" href="sv/boka.html" hreflang="sv" lang="sv">Svenska</a>
+    <a class="btn btn-main top-cta" href="book.html?val=provdag">Book a trial day</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="band book page-top" id="boka" aria-labelledby="book-title">
+  <div class="book-grid">
+    <div class="book-intro">
+      <h1 id="book-title">Book</h1>
+      <p>We call you within one working day. New dogs start with a free trial day and a few short settling-in days. We tell you honestly if daycare suits your dog.</p>
+      <ul class="ticks">
+        <li>The trial day is free, with no commitment</li>
+        <li>Cancel free of charge up to the day before</li>
+      </ul>
+      <div class="my" id="myBookings" hidden>
+        <h2>Your bookings on this device</h2>
+        <ul id="myList"></ul>
+      </div>
+    </div>
+
+    <form class="form" id="bookForm" novalidate>
+      <p class="demo-note">Demo: the booking is only saved in your browser and not sent.</p>
+      <div class="field">
+        <label for="service">What would you like to book?</label>
+        <select id="service" name="service" required aria-describedby="service-err"></select>
+        <p class="err" id="service-err"></p>
+      </div>
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" name="date" type="date" required aria-describedby="date-hint date-err">
+        <p class="hint" id="date-hint">Monday to Friday.</p>
+        <p class="err" id="date-err"></p>
+      </div>
+      <fieldset class="field slots-wrap" id="slotsWrap" aria-describedby="slot-err" hidden>
+        <legend>Choose a time</legend>
+        <div class="slots" id="slots"></div>
+        <p class="err" id="slot-err"></p>
+      </fieldset>
+      <div class="two">
+        <div class="field"><label for="owner">Your name</label><input id="owner" name="owner" autocomplete="name" required aria-describedby="owner-err"><p class="err" id="owner-err"></p></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-err"><p class="err" id="phone-err"></p></div>
+      </div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+      <div class="two">
+        <div class="field"><label for="dog">Your dog’s name</label><input id="dog" name="dog" autocomplete="off" required aria-describedby="dog-err"><p class="err" id="dog-err"></p></div>
+        <div class="field"><label for="size">Size</label>
+          <select id="size" name="size"><option>Small (under 10 kg)</option><option selected>Medium (10–25 kg)</option><option>Large (over 25 kg)</option></select></div>
+      </div>
+      <div class="field"><label for="msg">Anything we should know? <span class="opt">(optional)</span></label><textarea id="msg" name="msg" rows="2" placeholder="Breed, age, allergies, fears, medication"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="bWebsite">Leave empty</label><input id="bWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="field check">
+        <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-err">
+        <label for="consent">Tassbo may store these details for the booking. <a href="#integritet">How we handle personal data</a>.</label>
+        <p class="err" id="consent-err"></p>
+      </div>
+      <p class="summary" id="priceSum" aria-live="polite"></p>
+      <button class="btn btn-main wide" type="submit">Send booking request</button>
+      <div class="done" id="bookDone" role="status" tabindex="-1" hidden></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p><b>Tassbo Hunddagis</b><br>Exempelvägen 4, 761 30 Norrtälje, Sweden<br>Mon–Fri 06:30–18:00 · <a href="tel:+46701740605">070-174 06 05</a></p>
+    <p id="integritet">We only store what you send in the forms and use it only to reply and handle bookings. No tracking cookies.</p>
+    <p>© <span id="year"></span> Tassbo Hunddagis · Demo site by <a href="https://avwdesign.github.io/">AvW Design</a></p>
+  </div>
+</footer>
+
+<div class="mob-bar" role="group" aria-label="Quick links">
+  <a class="btn btn-ghost" href="tel:+46701740605">Call</a>
+  <a class="btn btn-main" href="book.html?val=provdag">Book a trial day</a>
+</div>
+
+</body>
+</html>

@@ -8,7 +8,7 @@
   const LOCALE = SV ? 'sv-SE' : 'en-GB';
 
   // Sökväg till sajtens rot ("" på engelska, "../" på svenska), så att bilder hittas från båda sidorna
-  const ROOT = (document.querySelector('script[src$="script.js"]').getAttribute('src') || '').replace('script.js', '');
+  const ROOT = (document.querySelector('script[src*="script.js"]').getAttribute('src') || '').split('script.js')[0];
 
   // ---------- Data (byt till kundens riktiga tjänster och priser) ----------
   // Varje text finns på båda språken: [svenska, engelska]
@@ -49,6 +49,8 @@
   const t = (pair) => (SV ? pair[0] : pair[1]);
 
   const $ = (s) => document.querySelector(s);
+  // Sajten har flera sidor. Bokningssidan heter boka.html (sv) och book.html (en); ?val=heltid väljer tjänst.
+  const BOOK = L('boka.html', 'book.html');
   // Priser: "4 200 kr" på svenska, "4,200 SEK" på engelska
   const kr = (n) => n === 0 ? L('Gratis', 'Free') : n.toLocaleString(LOCALE) + L(' kr', ' SEK');
   // Klockslag lagras som "09:00"; svensk visning "09.00"
@@ -71,35 +73,31 @@
   const now = new Date();
   const mins = now.getHours() * 60 + now.getMinutes();
   const weekday = now.getDay() >= 1 && now.getDay() <= 5;
-  if (weekday && mins >= 390 && mins < 1080) {
-    status.textContent = L('Öppet nu, till 18.00', 'Open now, until 18:00');
-    status.classList.add('is-open');
-  } else {
-    status.textContent = L('Stängt nu · öppet vardagar 06.30–18.00', 'Closed now · open weekdays 06:30–18:00');
-  }
+  if (status && weekday && mins >= 390 && mins < 1080) status.textContent = L('Öppet nu, till 18.00.', 'Open now, until 18:00.');
   $('#year').textContent = now.getFullYear();
 
   // ---------- Priskort och behandlingar ----------
-  $('#planCards').innerHTML = plans.map((p) => `
+  if ($('#planCards')) $('#planCards').innerHTML = plans.map((p) => `
     <article class="card${t(p.tag) ? ' pop' : ''}">
       ${t(p.tag) ? `<span class="tag">${t(p.tag)}</span>` : ''}
       <h3>${t(p.name)}</h3>
       <p class="price">${kr(p.price)}<small>${t(p.per)}</small></p>
       <ul>${t(p.items).map((i) => `<li>${i}</li>`).join('')}</ul>
-      <a class="btn ${t(p.tag) ? 'btn-main' : 'btn-ghost'}" href="#boka" data-pick="${p.id}">${L('Boka', 'Book')} ${t(p.name).toLowerCase()}</a>
+      <a class="btn ${t(p.tag) ? 'btn-main' : 'btn-ghost'}" href="${BOOK}?val=${p.id}">${L('Boka', 'Book')} ${t(p.name).toLowerCase()}</a>
     </article>`).join('');
 
-  $('#treatRows').innerHTML = treatments.map((x) => `
+  if ($('#treatRows')) $('#treatRows').innerHTML = treatments.map((x) => `
     <tr>
       <td data-l="${L('Behandling', 'Treatment')}"><strong>${t(x.name)}</strong></td>
       <td data-l="${L('Ingår', 'Includes')}">${t(x.what)}</td>
       <td data-l="${L('Tid', 'Time')}">${x.min} min</td>
       <td data-l="${L('Pris från', 'From')}">${kr(x.price)}</td>
-      <td><a class="btn btn-ghost" href="#boka" data-pick="${x.id}">${L('Boka', 'Book')}<span class="vh"> ${t(x.name).toLowerCase()}</span></a></td>
+      <td><a class="btn btn-ghost" href="${BOOK}?val=${x.id}">${L('Boka', 'Book')}<span class="vh"> ${t(x.name).toLowerCase()}</span></a></td>
     </tr>`).join('');
 
   // ---------- Galleri med lightbox ----------
   const gal = $('#gallery');
+  if (gal) {
   gal.innerHTML = pics.map((p, i) => `
     <li><button type="button" data-i="${i}" aria-label="${L('Visa större', 'View larger')}: ${t(p.cap)}">
       <img src="${ROOT + p.src}" alt="${t(p.cap)}" width="640" height="480" loading="lazy">
@@ -135,9 +133,11 @@
     if (e.key === 'ArrowLeft') showPic(cur - 1);
   });
   lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  }
 
-  // ---------- Bokning ----------
+  // ---------- Bokning (bara på bokningssidan) ----------
   const form = $('#bookForm');
+  if (form) {
   const service = $('#service');
   const dateIn = $('#date');
   const slotsWrap = $('#slotsWrap');
@@ -185,6 +185,9 @@
   };
 
   service.addEventListener('change', () => { renderSlots(); renderSum(); });
+  // Kom man från en "Boka"-knapp på en annan sida står tjänsten i adressen: ?val=heltid
+  const val = new URLSearchParams(location.search).get('val');
+  if (val && findItem(val)) { service.value = val; renderSlots(); renderSum(); }
   dateIn.addEventListener('change', renderSlots);
 
   // Knappar som förväljer tjänst
@@ -283,10 +286,11 @@
        <em>(Demo: on the real site your booking is sent to the daycare and you get a confirmation email. Here it is only saved in your browser.)</em>`));
     form.reset(); renderSlots(); renderSum();
   });
+  }
 
   // ---------- Kontaktformulär ----------
   const cForm = $('#contactForm');
-  cForm.addEventListener('submit', (e) => {
+  if (cForm) cForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const n = $('#cName'), m = $('#cMail'), x = $('#cMsg');
     if ($('#website').value) { // honeypot: låtsas lyckas, gör inget

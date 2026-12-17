@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boka provdag, dagisplats eller hundvård | Tassbo</title>
+  <meta name="description" content="Boka en gratis provdag, en dagisplats eller hundvård hos Tassbo i Norrtälje. Inget konto behövs.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://avwdesign.github.io/tassbo-hunddagis/sv/boka.html">
+  <link rel="alternate" hreflang="en" href="https://avwdesign.github.io/tassbo-hunddagis/book.html">
+  <link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/tassbo-hunddagis/sv/boka.html">
+  <link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/tassbo-hunddagis/book.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tassbo Hunddagis">
+  <meta property="og:title" content="Boka provdag, dagisplats eller hundvård | Tassbo">
+  <meta property="og:description" content="Boka en gratis provdag, en dagisplats eller hundvård hos Tassbo i Norrtälje. Inget konto behövs.">
+  <meta property="og:url" content="https://avwdesign.github.io/tassbo-hunddagis/sv/boka.html">
+  <meta property="og:image" content="https://avwdesign.github.io/tassbo-hunddagis/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#ebe5db" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#26211c" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="../fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=2">
+  <script src="../script.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<p class="demo-bar">Demo: påhittat företag med exempelpriser. <a href="https://avwdesign.github.io/sv/">Byggd av AvW Design</a></p>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="logo" href="index.html" aria-label="Tassbo Hunddagis, till startsidan">
+      <img src="../images/favicon.svg" alt="" width="40" height="40">
+      <span>Tassbo<small>Hunddagis · Norrtälje</small></span>
+    </a>
+    <nav id="nav" aria-label="Huvudmeny">
+      <ul>
+        <li><a href="index.html">Dagis &amp; priser</a></li>
+        <li><a href="hundvard.html">Hundvård</a></li>
+        <li><a href="trygghet.html">Trygghet &amp; frågor</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </nav>
+    <a class="lang" href="../book.html" hreflang="en" lang="en">English</a>
+    <a class="btn btn-main top-cta" href="boka.html?val=provdag">Boka provdag</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Meny</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="band book page-top" id="boka" aria-labelledby="book-title">
+  <div class="book-grid">
+    <div class="book-intro">
+      <h1 id="book-title">Boka</h1>
+      <p>Vi ringer upp inom en arbetsdag. Nya hundar börjar med en gratis provdag och några korta dagar av inskolning. Vi säger ärligt om dagis passar din hund.</p>
+      <ul class="ticks">
+        <li>Provdagen är gratis och utan bindning</li>
+        <li>Avboka gratis senast dagen innan</li>
+      </ul>
+      <div class="my" id="myBookings" hidden>
+        <h2>Dina bokningar på den här enheten</h2>
+        <ul id="myList"></ul>
+      </div>
+    </div>
+
+    <form class="form" id="bookForm" novalidate>
+      <p class="demo-note">Demo: bokningen sparas bara i din webbläsare och skickas inte.</p>
+      <div class="field">
+        <label for="service">Vad vill du boka?</label>
+        <select id="service" name="service" required aria-describedby="service-err"></select>
+        <p class="err" id="service-err"></p>
+      </div>
+      <div class="field">
+        <label for="date">Datum</label>
+        <input id="date" name="date" type="date" required aria-describedby="date-hint date-err">
+        <p class="hint" id="date-hint">Måndag till fredag.</p>
+        <p class="err" id="date-err"></p>
+      </div>
+      <fieldset class="field slots-wrap" id="slotsWrap" aria-describedby="slot-err" hidden>
+        <legend>Välj tid</legend>
+        <div class="slots" id="slots"></div>
+        <p class="err" id="slot-err"></p>
+      </fieldset>
+      <div class="two">
+        <div class="field"><label for="owner">Ditt namn</label><input id="owner" name="owner" autocomplete="name" required aria-describedby="owner-err"><p class="err" id="owner-err"></p></div>
+        <div class="field"><label for="phone">Telefon</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-err"><p class="err" id="phone-err"></p></div>
+      </div>
+      <div class="field"><label for="email">E-post</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+      <div class="two">
+        <div class="field"><label for="dog">Hundens namn</label><input id="dog" name="dog" autocomplete="off" required aria-describedby="dog-err"><p class="err" id="dog-err"></p></div>
+        <div class="field"><label for="size">Storlek</label>
+          <select id="size" name="size"><option>Liten (under 10 kg)</option><option selected>Mellan (10–25 kg)</option><option>Stor (över 25 kg)</option></select></div>
+      </div>
+      <div class="field"><label for="msg">Något vi bör veta? <span class="opt">(valfritt)</span></label><textarea id="msg" name="msg" rows="2" placeholder="Ras, ålder, allergier, rädslor, mediciner"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="bWebsite">Lämna tomt</label><input id="bWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="field check">
+        <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-err">
+        <label for="consent">Tassbo får spara uppgifterna för bokningen. <a href="#integritet">Så hanterar vi personuppgifter</a>.</label>
+        <p class="err" id="consent-err"></p>
+      </div>
+      <p class="summary" id="priceSum" aria-live="polite"></p>
+      <button class="btn btn-main wide" type="submit">Skicka bokningsförfrågan</button>
+      <div class="done" id="bookDone" role="status" tabindex="-1" hidden></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p><b>Tassbo Hunddagis</b><br>Exempelvägen 4, 761 30 Norrtälje<br>Mån–fre 06.30–18.00 · <a href="tel:+46701740605">070-174 06 05</a></p>
+    <p id="integritet">Vi sparar bara det du skickar i formulären och använder det bara för att svara och hantera bokningar. Inga spårningscookies.</p>
+    <p>© <span id="year"></span> Tassbo Hunddagis · Demosajt av <a href="https://avwdesign.github.io/sv/">AvW Design</a></p>
+  </div>
+</footer>
+
+<div class="mob-bar" role="group" aria-label="Snabbval">
+  <a class="btn btn-ghost" href="tel:+46701740605">Ring</a>
+  <a class="btn btn-main" href="boka.html?val=provdag">Boka provdag</a>
+</div>
+
+</body>
+</html>

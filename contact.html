@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Tassbo Dog Daycare</title>
+  <meta name="description" content="Call, email or write to Tassbo dog daycare in Norrtälje. Open weekdays 06:30–18:00.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://avwdesign.github.io/tassbo-hunddagis/contact.html">
+  <link rel="alternate" hreflang="en" href="https://avwdesign.github.io/tassbo-hunddagis/contact.html">
+  <link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/tassbo-hunddagis/sv/kontakt.html">
+  <link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/tassbo-hunddagis/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tassbo Hunddagis">
+  <meta property="og:title" content="Contact | Tassbo Dog Daycare">
+  <meta property="og:description" content="Call, email or write to Tassbo dog daycare in Norrtälje. Open weekdays 06:30–18:00.">
+  <meta property="og:url" content="https://avwdesign.github.io/tassbo-hunddagis/contact.html">
+  <meta property="og:image" content="https://avwdesign.github.io/tassbo-hunddagis/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#ebe5db" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#26211c" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo-bar">Demo: fictional company with example prices. <a href="https://avwdesign.github.io/">Built by AvW Design</a></p>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="logo" href="index.html" aria-label="Tassbo Dog Daycare, home">
+      <img src="images/favicon.svg" alt="" width="40" height="40">
+      <span>Tassbo<small>Dog daycare · Norrtälje</small></span>
+    </a>
+    <nav id="nav" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Daycare &amp; prices</a></li>
+        <li><a href="grooming.html">Grooming</a></li>
+        <li><a href="safety.html">Safety &amp; FAQ</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="lang" href="sv/kontakt.html" hreflang="sv" lang="sv">Svenska</a>
+    <a class="btn btn-main top-cta" href="book.html?val=provdag">Book a trial day</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="band contact page-top" id="kontakt" aria-labelledby="contact-title">
+  <h1 id="contact-title">Contact</h1>
+  <div class="contact-grid">
+    <div class="info">
+      <dl>
+        <dt>Phone</dt><dd><a href="tel:+46701740605">070-174 06 05</a></dd>
+        <dt>Email</dt><dd><a href="mailto:hej@tassbo-norrtalje.se">hej@tassbo-norrtalje.se</a></dd>
+        <dt>Address</dt><dd>Exempelvägen 4<br>761 30 Norrtälje, Sweden</dd>
+        <dt>Opening hours</dt><dd>Mon–Fri 06:30–18:00<br>Closed weekends and public holidays</dd>
+      </dl>
+      <img class="map" src="images/karta.svg" alt="Sketch map: the daycare is next to the forest, about five minutes by car from Norrtälje town centre." width="480" height="300" loading="lazy">
+      <p class="quiet">The phone number is an example number from the Swedish regulator PTS and doesn’t connect anywhere.</p>
+    </div>
+    <form class="form" id="contactForm" novalidate>
+      <div class="field"><label for="cName">Name</label><input id="cName" name="name" autocomplete="name" required aria-describedby="cName-err"><p class="err" id="cName-err"></p></div>
+      <div class="field"><label for="cMail">Email or phone</label><input id="cMail" name="reply" autocomplete="email" required aria-describedby="cMail-err"><p class="err" id="cMail-err"></p></div>
+      <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" rows="4" required aria-describedby="cMsg-err"></textarea><p class="err" id="cMsg-err"></p></div>
+      <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-main wide" type="submit">Send message</button>
+      <p class="privacy">We only use your details to reply to you.</p>
+      <div class="done" id="contactDone" role="status" tabindex="-1" hidden></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p><b>Tassbo Hunddagis</b><br>Exempelvägen 4, 761 30 Norrtälje, Sweden<br>Mon–Fri 06:30–18:00 · <a href="tel:+46701740605">070-174 06 05</a></p>
+    <p id="integritet">We only store what you send in the forms and use it only to reply and handle bookings. No tracking cookies.</p>
+    <p>© <span id="year"></span> Tassbo Hunddagis · Demo site by <a href="https://avwdesign.github.io/">AvW Design</a></p>
+  </div>
+</footer>
+
+<div class="mob-bar" role="group" aria-label="Quick links">
+  <a class="btn btn-ghost" href="tel:+46701740605">Call</a>
+  <a class="btn btn-main" href="book.html?val=provdag">Book a trial day</a>
+</div>
+
+</body>
+</html>
