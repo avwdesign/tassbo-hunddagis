@@ -73,7 +73,12 @@
   const now = new Date();
   const mins = now.getHours() * 60 + now.getMinutes();
   const weekday = now.getDay() >= 1 && now.getDay() <= 5;
-  if (status && weekday && mins >= 390 && mins < 1080) status.textContent = L('Öppet nu, till 18.00.', 'Open now, until 18:00.');
+  if (status && weekday && mins >= 390 && mins < 1080) {
+    status.textContent = L('Öppet nu, till 18.00', 'Open now, until 18:00');
+    status.classList.add('is-open');
+  } else if (status) {
+    status.textContent = L('Stängt nu · öppet vardagar 06.30–18.00', 'Closed now · open weekdays 06:30–18:00');
+  }
   $('#year').textContent = now.getFullYear();
 
   // ---------- Priskort och behandlingar ----------

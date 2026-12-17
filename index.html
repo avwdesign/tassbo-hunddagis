@@ -24,8 +24,8 @@
   <meta name="theme-color" content="#ebe5db" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#26211c" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="script.js?v=3" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"LocalBusiness","name":"Tassbo Hunddagis","description":"Dog daycare in Norrtälje with small groups, forest walks and a photo of your dog every day. From 395 SEK a day. Free trial day.","url":"https://avwdesign.github.io/tassbo-hunddagis/","image":"https://avwdesign.github.io/tassbo-hunddagis/images/og.jpg","telephone":"+46701740605","email":"hej@tassbo-norrtalje.se","priceRange":"120–4 200 kr","address":{"@type":"PostalAddress","streetAddress":"Exempelvägen 4","postalCode":"761 30","addressLocality":"Norrtälje","addressCountry":"SE"},"areaServed":{"@type":"City","name":"Norrtälje"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"06:30","closes":"18:00"}]}
   </script>
@@ -58,13 +58,20 @@
 
 <section class="hero band" aria-labelledby="hero-title">
   <div class="hero-text">
-    <h1 id="hero-title">Dog daycare in Norrtälje, close to the forest and the water.</h1>
-    <p class="lead"><strong>From 395&nbsp;SEK a day.</strong> At most eight dogs per group, long walks in the forest and a photo of your dog every afternoon. We do grooming too.</p>
+    <p class="status" id="openStatus" aria-live="polite">Open weekdays 06:30–18:00</p>
+    <h1 id="hero-title">A safe dog daycare in Norrtälje, with the forest as playground</h1>
+    <p class="lead">Your dog plays in small groups, goes on long walks in the Roslagen forest and gets proper rest. You work with peace of mind, and get a photo every afternoon.</p>
     <div class="cta-row">
       <a class="btn btn-main" href="book.html?val=provdag">Book a free trial day</a>
       <a class="btn btn-ghost" href="tel:+46701740605">Call 070-174 06 05</a>
     </div>
-    <p class="status" id="openStatus" aria-live="polite">Open weekdays 06:30–18:00.</p>
+    <ul class="facts" aria-label="Tassbo in short">
+      <li><strong>Max 8</strong> dogs per group</li>
+      <li><strong>1 carer</strong> per 4 dogs on walks</li>
+      <li><strong>Daily photo</strong> by text</li>
+    </ul>
+    <p class="proof"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></svg>
+      <span>Licensed by the County Administrative Board (Länsstyrelsen) and staffed by trained dog carers. <em>Example in this demo.</em></span></p>
   </div>
   <div class="hero-pic">
     <img src="images/hero.svg" alt="Illustration: two dogs playing with a ball in a meadow by the water, with pine trees and a red boathouse behind them." width="640" height="520" fetchpriority="high">

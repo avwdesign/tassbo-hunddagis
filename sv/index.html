@@ -24,8 +24,8 @@
   <meta name="theme-color" content="#ebe5db" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#26211c" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="../fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=4">
-  <script src="../script.js?v=2" defer></script>
+  <link rel="stylesheet" href="../style.css?v=5">
+  <script src="../script.js?v=3" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"LocalBusiness","name":"Tassbo Hunddagis","description":"Hunddagis i Norrtälje med små grupper, skogspromenader och en bild på din hund varje dag. Från 395 kr per dag. Gratis provdag.","url":"https://avwdesign.github.io/tassbo-hunddagis/sv/","image":"https://avwdesign.github.io/tassbo-hunddagis/images/og.jpg","telephone":"+46701740605","email":"hej@tassbo-norrtalje.se","priceRange":"120–4 200 kr","address":{"@type":"PostalAddress","streetAddress":"Exempelvägen 4","postalCode":"761 30","addressLocality":"Norrtälje","addressCountry":"SE"},"areaServed":{"@type":"City","name":"Norrtälje"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"06:30","closes":"18:00"}]}
   </script>
@@ -58,13 +58,20 @@
 
 <section class="hero band" aria-labelledby="hero-title">
   <div class="hero-text">
-    <h1 id="hero-title">Hunddagis i Norrtälje, nära skogen och vattnet.</h1>
-    <p class="lead"><strong>Från 395&nbsp;kr per dag.</strong> Högst åtta hundar per grupp, långa promenader i skogen och en bild på din hund varje eftermiddag. Vi har hundvård också.</p>
+    <p class="status" id="openStatus" aria-live="polite">Öppet vardagar 06.30–18.00</p>
+    <h1 id="hero-title">Ett tryggt hunddagis i Norrtälje, med skogen som lekplats</h1>
+    <p class="lead">Din hund leker i små grupper, går långa promenader i Roslagsskogen och får vila i lugn och ro. Du jobbar med gott samvete och får en bild varje eftermiddag.</p>
     <div class="cta-row">
       <a class="btn btn-main" href="boka.html?val=provdag">Boka gratis provdag</a>
       <a class="btn btn-ghost" href="tel:+46701740605">Ring 070-174 06 05</a>
     </div>
-    <p class="status" id="openStatus" aria-live="polite">Öppet vardagar 06.30–18.00.</p>
+    <ul class="facts" aria-label="Kort om oss">
+      <li><strong>Max 8</strong> hundar per grupp</li>
+      <li><strong>1 personal</strong> per 4 hundar på promenad</li>
+      <li><strong>Daglig bild</strong> i sms</li>
+    </ul>
+    <p class="proof"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></svg>
+      <span>Tillstånd från Länsstyrelsen och utbildad personal. <em>Exempel i demon.</em></span></p>
   </div>
   <div class="hero-pic">
     <img src="../images/hero.svg" alt="Tecknad bild: två hundar leker med en boll på en äng vid vattnet, med tallar och en röd sjöbod i bakgrunden." width="640" height="520" fetchpriority="high">
